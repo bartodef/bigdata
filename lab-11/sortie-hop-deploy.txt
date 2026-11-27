@@ -1,0 +1,40 @@
+=== Variables
+user-b-defelice-ece s3.seaweedfs.adm.adaltas.cloud
+2026-10-16 09:21:04     331568 orders.csv
+2026-10-30 13:55:27       7351 users.csv
+=== Quota
+{"limits":{"cpu":"2","memory":"2000Mi"},"requests":{"cpu":"200m","memory":"400Mi"}}
+deployment.apps/trino-coordinator scaled
+deployment.apps/polaris scaled
+statefulset.apps/polaris-postgresql scaled
+NAME                       READY   STATUS                        RESTARTS      AGE
+polaris-5f4dc97f7d-j7b4z   0/1     Init:ContainerStatusUnknown   0             9d
+polaris-bootstrap-m2mtw    0/1     Completed                     0             22d
+tgv-transformation-mcks6   0/1     Completed                     0             16h
+vscode-pyspark-631554-0    1/1     Running                       3 (31h ago)   2d23h
+limits.cpu        2       4
+limits.memory     2000Mi  4Gi
+requests.cpu      200m    1
+requests.memory   400Mi   1Gi
+requests.storage  11Gi    20Gi
+=== Fichiers Hop
+        <Valve className="org.apache.catalina.valves.RemoteIpValve" protocolHeader="X-Forwarded-Proto" />
+configmap/hop-web-server-xml created
+=== Secret S3
+secret/hop-s3 created
+=== Deploiement
+persistentvolumeclaim/hop-web-data created
+deployment.apps/hop-web created
+service/hop-web created
+ingress.networking.k8s.io/hop-web-user-b-defelice-ece created
+Waiting for deployment "hop-web" rollout to finish: 0 of 1 updated replicas are available...
+deployment "hop-web" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE
+hop-web-6954cc947b-c88qb   1/1     Running   0          10s
+NAME                            CLASS   HOSTS                                                    ADDRESS          PORTS     AGE
+hop-web-user-b-defelice-ece     nginx   hop-web-user-b-defelice-ece.lab.adm.adaltas.cloud                         80, 443   10s
+vscode-pyspark-631554-sparkui   nginx   user-b-defelice-ece-631554-spark.lab.adm.adaltas.cloud   10.109.173.255   80, 443   42d
+vscode-pyspark-631554-ui        nginx   user-b-defelice-ece-631554-0.lab.adm.adaltas.cloud       10.109.173.255   80, 443   42d
+http://hop-web-user-b-defelice-ece.lab.adm.adaltas.cloud
+200
+=== Fin

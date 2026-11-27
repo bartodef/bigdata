@@ -1,0 +1,99 @@
+=== Fichiers ecrits par Hop
+2026-11-27 08:31:26          0 
+2026-11-27 08:32:47     122886 orders-00-0001.parquet
+2026-11-27 08:31:28       9299 users-00-0001.parquet
+pas de quarantaine (aucune ligne rejetee)
+=== Secret S3 de DuckDB
+secret expire, recreation depuis le profil default
+[90m-- Loading resources from /home/onyxia/.duckdbrc
+[00m[90m-- Loading resources from init.sql
+[00m┌───────┐
+│ users │
+│ int64 │
+├───────┤
+│    50 │
+└───────┘
+=== Users (requete de l'enonce)
+[90m-- Loading resources from init.sql
+[00m┌───────┬───────────┐
+│ users │ with_city │
+│ int64 │   int64   │
+├───────┼───────────┤
+│    50 │        44 │
+└───────┴───────────┘
+[90m-- Loading resources from init.sql
+[00m[90m┌────────────────────────────────────┐[00m[90m
+[00m[90m│              [00m[1mDescribe[00m[90m              │[00m[90m
+[00m[90m│                                    │[00m[90m
+[00m[90m│ [00muser_id[90m   [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00musername[90m  [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mname[90m      [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00msex[90m       [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00memail[90m     [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mbirthdate[90m [00m[90mtimestamp with time zone[00m[90m [00m[90m│[00m[90m
+[00m[90m│ [00mstreet[90m    [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mcity[90m      [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mstate[90m     [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mzip_code[90m  [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m└────────────────────────────────────┘[00m[90m
+[00musers sans ville
+[90m-- Loading resources from init.sql
+[00m┌────────────────────┬─────────┬─────────┬──────────┐
+│       street       │  city   │  state  │ zip_code │
+│      varchar       │ varchar │ varchar │ varchar  │
+├────────────────────┼─────────┼─────────┼──────────┤
+│ Unit 6184 Box 9593 │ NULL    │ AP      │ 09617    │
+│ PSC 2967, Box 1756 │ NULL    │ AA      │ 42582    │
+│ Unit 4647 Box 4367 │ NULL    │ AE      │ 31592    │
+│ Unit 7139 Box 0053 │ NULL    │ AE      │ 74501    │
+│ Unit 6617 Box 7115 │ NULL    │ AP      │ 19943    │
+│ PSC 7506, Box 0685 │ NULL    │ AE      │ 51116    │
+└────────────────────┴─────────┴─────────┴──────────┘
+=== Orders (requete de l'enonce)
+[90m-- Loading resources from init.sql
+[00m┌────────┬────────┬────────────────────────────┬────────────────────────────┐
+│ orders │ units  │        first_order         │         last_order         │
+│ int64  │ int128 │  timestamp with time zone  │  timestamp with time zone  │
+├────────┼────────┼────────────────────────────┼────────────────────────────┤
+│   2829 │   8615 │ 2020-01-01 00:02:17.891+00 │ 2020-04-27 20:12:06.167+00 │
+└────────┴────────┴────────────────────────────┴────────────────────────────┘
+[90m-- Loading resources from init.sql
+[00m[90m┌─────────────────────────────────────┐[00m[90m
+[00m[90m│              [00m[1mDescribe[00m[90m               │[00m[90m
+[00m[90m│                                     │[00m[90m
+[00m[90m│ [00morder_id[90m   [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00muser_id[90m    [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m│ [00mordered_at[90m [00m[90mtimestamp with time zone[00m[90m [00m[90m│[00m[90m
+[00m[90m│ [00mquantity[90m   [00m[90mbigint[00m[90m                   [00m[90m│[00m[90m
+[00m[90m│ [00mproduct[90m    [00m[90mvarchar[00m[90m                  [00m[90m│[00m[90m
+[00m[90m└─────────────────────────────────────┘[00m[90m
+[00m=== Comparaison avec le silver Spark du lab 7
+[90m-- Loading resources from init.sql
+[00m┌───────┬───────────┬────────────┬──────────────┬────────────────┐
+│ users │ manquants │ diff_texte │ diff_adresse │ diff_birthdate │
+│ int64 │   int64   │   int64    │    int64     │     int64      │
+├───────┼───────────┼────────────┼──────────────┼────────────────┤
+│    50 │         0 │          0 │            0 │              0 │
+└───────┴───────────┴────────────┴──────────────┴────────────────┘
+[90m-- Loading resources from init.sql
+[00m┌────────────┬──────────────┬───────────┬─────────────┬───────────────┬─────────────────┐
+│ orders_hop │ orders_spark │ units_hop │ units_spark │ seulement_hop │ seulement_spark │
+│   int64    │    int64     │  int128   │   int128    │     int64     │      int64      │
+├────────────┼──────────────┼───────────┼─────────────┼───────────────┼─────────────────┤
+│       2829 │         2829 │      8615 │        8615 │             0 │               0 │
+└────────────┴──────────────┴───────────┴─────────────┴───────────────┴─────────────────┘
+[90m-- Loading resources from init.sql
+[00m┌────────┬─────────┬──────────────┬─────────────┐
+│ orders │ meme_ms │ ecart_max_us │ diff_autres │
+│ int64  │  int64  │    int64     │    int64    │
+├────────┼─────────┼──────────────┼─────────────┤
+│   2829 │    2829 │          999 │           0 │
+└────────┴─────────┴──────────────┴─────────────┘
+=== Copie du projet Hop dans le repo
+tar: Removing leading `/' from member names
+./lab_hop/hop-project/hop-project-env.json
+./lab_hop/hop-project/metadata/S3ConnectionDefinition/onyxia.json
+./lab_hop/hop-project/pipelines/silver-orders.hpl
+./lab_hop/hop-project/pipelines/silver-users.hpl
+./lab_hop/hop-project/project-config.json
+=== Fin
